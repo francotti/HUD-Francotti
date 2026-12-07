@@ -1867,7 +1867,7 @@
              this and hide it. -->
         <text id="mapPlaceholder" x="200" y="200" text-anchor="middle" dominant-baseline="central"
               font-family="Futura, 'Century Gothic', sans-serif" font-size="13" letter-spacing="1"
-              fill="#4a6d8f">— EERST MAPBOX KEY INSTELLEN —</text>
+              fill="#4a6d8f">— GEEN KAART —</text>
 
         <!-- Live speed + speed limit readout — kept in sync with the
              main speedometer/limit gauges via updateMapSpeedInfo()
@@ -2057,7 +2057,6 @@
       <button class="btn-vintage btn-small" id="pingVariantCBtn">PING C</button>
       <button class="btn-vintage btn-small" id="bigDigitsTestBtn">TEST CIJFERS</button>
       <button class="btn-vintage btn-small" id="useCompassBtn">COMPASS ON</button>
-      <button class="btn-vintage btn-small" id="mapboxKeyBtn">MAPBOX KEY</button>
       <button class="btn-vintage btn-small" id="screen2Btn">SCHERM 2</button>
       <button class="btn-vintage btn-small" id="screen3Btn">SCHERM 3</button>
       <button class="btn-vintage btn-small" id="screen4Btn">SCHERM 4</button>
@@ -3603,18 +3602,11 @@ const navGoBtn = document.getElementById("navGoBtn");
 const navStopBtn = document.getElementById("navStopBtn");
 const navInstruction = document.getElementById("navInstruction");
 const navSub = document.getElementById("navSub");
-const mapboxKeyBtn = document.getElementById("mapboxKeyBtn");
 
-function getMapboxToken() { try { return localStorage.getItem(MAPBOX_KEY_STORAGE) || ""; } catch { return ""; } }
-function setMapboxToken(tok) { try { localStorage.setItem(MAPBOX_KEY_STORAGE, tok); } catch {} }
-
-mapboxKeyBtn.addEventListener("click", () => {
-  const existing = getMapboxToken();
-  const input = window.prompt("Plak je Mapbox public token (begint met pk.):", existing);
-  if (input === null) return;
-  setMapboxToken(input.trim());
-  setStatus(input.trim() ? "— MAPBOX TOKEN OPGESLAGEN —" : "— MAPBOX TOKEN GEWIST —");
-});
+// Mapbox key removed (Dec 2026): any token saved earlier on a device is
+// wiped on load, and no token is ever read or sent again.
+try { localStorage.removeItem(MAPBOX_KEY_STORAGE); } catch {}
+function getMapboxToken() { return ""; }
 
 let navRoute = null;      // { steps: [...], destination: {label,lat,lon} }
 let navActive = false;
@@ -3802,7 +3794,7 @@ async function mapboxRoute(fromLat, fromLon, toLat, toLon, token) {
 // the far-away top status line, easy to miss.
 async function startNavigationTo(label, lat, lon) {
   const token = getMapboxToken();
-  if (!token) { setStatus("— EERST MAPBOX KEY INSTELLEN —", true); return false; }
+  if (!token) { setStatus("— NAVIGATIE UITGESCHAKELD —", true); return false; }
   if (!lastPos) { setStatus("— WACHTEN OP GPS-POSITIE —", true); return false; }
   navInstruction.textContent = "— ROUTE BEREKENEN —";
   setNavMode("live");
@@ -4260,11 +4252,7 @@ function updateMapGauge(lat, lon, headingFromGps, prevPos) {
     mapCarIconEl.setAttribute("display", "block");
   }
   const token = getMapboxToken();
-  if (!token) {
-    mapPlaceholderEl.textContent = "— EERST MAPBOX KEY INSTELLEN —";
-    mapPlaceholderEl.style.display = "";
-    return;
-  }
+  if (!token) return; // no Mapbox key: keep the bundled default map
   const now = Date.now();
   if (now - lastMapFetch < MAP_FETCH_INTERVAL_MS) return;
   lastMapFetch = now;

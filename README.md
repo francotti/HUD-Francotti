@@ -18,12 +18,9 @@ cream/goud Futura-cijfers, needle-mechaniek en glow/pulse-waarschuwingen).
   schermrotatie-compensatie, kalibratie-offset).
 - **Vorst-alert** — telltale-icoon dat blauw pulseert onder 3 °C,
   temperatuur via Open-Meteo op basis van GPS-positie.
-- **Navigatie** — Mapbox turn-by-turn (MVP): adres invoeren, route wordt
-  berekend en de eerstvolgende afslag/instructie wordt getoond. Vereist een
-  gratis Mapbox-token (knop "MAPBOX KEY" in de footer, wordt lokaal
-  opgeslagen). **Let op:** dit is bewust een eenvoudige versie zonder
-  automatische herroutering — bij een gemiste afslag opnieuw op "GA" tikken
-  om de route te herberekenen.
+- **Navigatie** — uitgeschakeld (december 2026): de Mapbox-sleutel en de
+  knop "MAPBOX KEY" zijn verwijderd; een eerder opgeslagen sleutel wordt bij
+  het openen van de app gewist.
 
 ## Publiceren
 
